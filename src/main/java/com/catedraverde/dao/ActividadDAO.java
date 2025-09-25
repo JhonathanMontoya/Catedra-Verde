@@ -1,0 +1,9 @@
+package com.catedraverde.dao;
+import com.catedraverde.modelo.Actividad; import com.catedraverde.controlador.ConexionBD;
+import java.sql.*; import java.util.*;
+public class ActividadDAO {
+    public static List<Actividad> listarTodos(){ List<Actividad> l=new ArrayList<>(); String sql="SELECT id,usuario_id,titulo,descripcion,fecha FROM actividades"; try(Connection c=ConexionBD.getConnection(); PreparedStatement ps=c.prepareStatement(sql); ResultSet rs=ps.executeQuery()){ while(rs.next()) l.add(new Actividad(rs.getInt(1),rs.getInt(2),rs.getString(3),rs.getString(4),rs.getDate(5))); }catch(SQLException e){ e.printStackTrace(); } return l; }
+    public static List<Actividad> listarPorUsuario(int uid){ List<Actividad> l=new ArrayList<>(); String sql="SELECT id,usuario_id,titulo,descripcion,fecha FROM actividades WHERE usuario_id=?"; try(Connection c=ConexionBD.getConnection(); PreparedStatement ps=c.prepareStatement(sql)){ ps.setInt(1,uid); try(ResultSet rs=ps.executeQuery()){ while(rs.next()) l.add(new Actividad(rs.getInt(1),rs.getInt(2),rs.getString(3),rs.getString(4),rs.getDate(5))); } }catch(SQLException e){ e.printStackTrace(); } return l; }
+    public static String crear(Actividad a){ String sql="INSERT INTO actividades (usuario_id,titulo,descripcion,fecha) VALUES (?,?,?,?)"; try(Connection c=ConexionBD.getConnection(); PreparedStatement ps=c.prepareStatement(sql)){ ps.setInt(1,a.getUsuarioId()); ps.setString(2,a.getTitulo()); ps.setString(3,a.getDescripcion()); ps.setDate(4,new java.sql.Date(a.getFecha().getTime())); ps.executeUpdate(); return "OK"; }catch(SQLException e){ e.printStackTrace(); return e.getMessage(); } }
+    public static boolean eliminar(int id){ String sql="DELETE FROM actividades WHERE id=?"; try(Connection c=ConexionBD.getConnection(); PreparedStatement ps=c.prepareStatement(sql)){ ps.setInt(1,id); return ps.executeUpdate()>0; }catch(SQLException e){ e.printStackTrace(); } return false; }
+}
