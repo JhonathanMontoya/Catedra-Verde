@@ -7,6 +7,7 @@ package com.catedraverde.vista;
 import com.catedraverde.dao.UsuarioDAO;
 import com.catedraverde.modelo.Usuario;
 import javax.swing.JOptionPane;
+import javax.swing.UIManager;
 
 /**
  *
@@ -184,10 +185,8 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
 
         if (usuario != null) {
             // Login exitoso
-            JOptionPane.showMessageDialog(this, "Bienvenido " + usuario.getNombre(), "Éxito", JOptionPane.INFORMATION_MESSAGE);
-
-            // Aquí abrirás la VentanaPrincipal después
-            // Por ahora solo mostramos mensaje
+            VentanaPrincipal ventanaPrincipal = new VentanaPrincipal(usuario);
+            ventanaPrincipal.setVisible(true);           
 
             // Cerrar ventana actual
             this.dispose();
@@ -206,6 +205,11 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
+        //convertir a español
+        UIManager.put("OptionPane.yesButtonText", "Sí");
+        UIManager.put("OptionPane.noButtonText", "No");
+        UIManager.put("OptionPane.cancelButtonText", "Cancelar");
+        UIManager.put("OptionPane.okButtonText", "Aceptar");
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
