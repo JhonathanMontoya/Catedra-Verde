@@ -20,6 +20,7 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
      */
     public VentanaAutenticacion() {
         initComponents();
+        setLocationRelativeTo(null);
     }
     
 
@@ -78,6 +79,11 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
         jPanel3.setPreferredSize(new java.awt.Dimension(400, 70));
 
         registrarse.setText("Registrarse");
+        registrarse.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                registrarseActionPerformed(evt);
+            }
+        });
 
         iniciar_sesion.setText("Iniciar Sesion");
         iniciar_sesion.addActionListener(new java.awt.event.ActionListener() {
@@ -172,16 +178,16 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
 
         // Obtener los datos de los campos
         String correo = jTextField1.getText().trim();
-        String password = new String(jPasswordField1.getPassword());
+        String contraseña = new String(jPasswordField1.getPassword());
 
         // Validar que no estén vacíos
-        if (correo.isEmpty() || password.isEmpty()) {
+        if (correo.isEmpty() || contraseña.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Por favor complete todos los campos", "Error", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         // Intentar autenticar
-        Usuario usuario = UsuarioDAO.autenticar(correo, password);
+        Usuario usuario = UsuarioDAO.autenticar(correo, contraseña);
 
         if (usuario != null) {
             // Login exitoso
@@ -200,6 +206,14 @@ public class VentanaAutenticacion extends javax.swing.JFrame {
         }
 
     }//GEN-LAST:event_iniciar_sesionActionPerformed
+
+    private void registrarseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarseActionPerformed
+        VentanaRegistro ventanaRegistro = new VentanaRegistro();
+        ventanaRegistro.setVisible(true);
+        
+        this.setVisible(false);
+
+    }//GEN-LAST:event_registrarseActionPerformed
 
     /**
      * @param args the command line arguments
