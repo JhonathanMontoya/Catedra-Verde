@@ -1,11 +1,11 @@
-package src.main.java.com.catedraverde.vista;
+package com.catedraverde.vista;
 
 import javax.swing.*;
 import com.catedraverde.dao.UsuarioDAO;
 import com.catedraverde.modelo.Usuario;
 import com.catedraverde.vista.MainFrame;
 import java.awt.*;
-import src.main.java.com.catedraverde.vista.RegistroFrame;
+import com.catedraverde.vista.RegistroFrame;
 
 public class LoginFrame extends JFrame {
     public LoginFrame(){

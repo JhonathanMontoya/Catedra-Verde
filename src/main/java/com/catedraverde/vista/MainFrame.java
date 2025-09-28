@@ -1,6 +1,5 @@
 package com.catedraverde.vista;
 
-import src.main.java.com.catedraverde.vista.LoginFrame;
 import javax.swing.*;
 import java.awt.*;
 import com.catedraverde.modelo.Usuario;
