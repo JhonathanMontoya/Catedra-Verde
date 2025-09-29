@@ -5,7 +5,9 @@
 package com.catedraverde.vista;
 
 import com.catedraverde.modelo.Usuario;
+import java.awt.BorderLayout;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
  *
@@ -18,11 +20,17 @@ public VentanaPrincipal(Usuario usuario) {
     initComponents();
     this.usuarioActual = usuario;
     configurarInterfaz();
+    cambiarPanel(new PanelInicio());
+}
+private void mostrarMensajeEnDesarrollo() {
+    javax.swing.JOptionPane.showMessageDialog(this, 
+        "Módulo en desarrollo", 
+        "En Desarrollo", 
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
 }
 
 private void configurarInterfaz() {
-    // Actualizar bienvenida con nombre real (si pusiste lblBienvenida)
-    // lblBienvenida.setText("Bienvenido, " + usuarioActual.getNombre());
+        lblBienvenida.setText("Bienvenido, " + usuarioActual.getNombre());
     
     configurarMenuSegunRol();
 }
@@ -37,6 +45,12 @@ private void configurarMenuSegunRol() {
         btnGestionCalificaciones.setVisible(false);
         btnGestionUsuarios.setVisible(false);
     }
+}
+private void cambiarPanel(JPanel nuevoPanel) {
+    panelCentral.removeAll();
+    panelCentral.add(nuevoPanel, BorderLayout.CENTER);
+    panelCentral.revalidate();
+    panelCentral.repaint();
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -58,11 +72,10 @@ private void configurarMenuSegunRol() {
         btnContenido = new javax.swing.JButton();
         btnGestionUsuarios = new javax.swing.JButton();
         btnGestionCalificaciones = new javax.swing.JButton();
-        jPanel4 = new javax.swing.JPanel();
+        panelCentral = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Catedra Verde");
-        setPreferredSize(new java.awt.Dimension(900, 650));
         setResizable(false);
 
         jPanel1.setLayout(new java.awt.BorderLayout());
@@ -106,12 +119,22 @@ private void configurarMenuSegunRol() {
         jPanel3.setLayout(new java.awt.GridLayout(8, 1, 0, 5));
 
         btnInicio.setText("🏠 Inicio");
+        btnInicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnInicioActionPerformed(evt);
+            }
+        });
         jPanel3.add(btnInicio);
 
         btnActividades.setText("🌱 Actividades");
+        btnActividades.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActividadesActionPerformed(evt);
+            }
+        });
         jPanel3.add(btnActividades);
 
-        btnCalificaciones.setText("📊 Calificaciones}");
+        btnCalificaciones.setText("📊 Calificaciones");
         btnCalificaciones.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCalificacionesActionPerformed(evt);
@@ -120,28 +143,33 @@ private void configurarMenuSegunRol() {
         jPanel3.add(btnCalificaciones);
 
         btnContenido.setText("📚 Contenido");
+        btnContenido.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnContenidoActionPerformed(evt);
+            }
+        });
         jPanel3.add(btnContenido);
 
         btnGestionUsuarios.setText("👥 Gestión Usuarios");
+        btnGestionUsuarios.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGestionUsuariosActionPerformed(evt);
+            }
+        });
         jPanel3.add(btnGestionUsuarios);
 
         btnGestionCalificaciones.setText("✅ Gestión Calificaciones");
+        btnGestionCalificaciones.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGestionCalificacionesActionPerformed(evt);
+            }
+        });
         jPanel3.add(btnGestionCalificaciones);
 
         jPanel1.add(jPanel3, java.awt.BorderLayout.LINE_START);
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 700, Short.MAX_VALUE)
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 590, Short.MAX_VALUE)
-        );
-
-        jPanel1.add(jPanel4, java.awt.BorderLayout.CENTER);
+        panelCentral.setLayout(new java.awt.BorderLayout());
+        jPanel1.add(panelCentral, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -158,7 +186,7 @@ private void configurarMenuSegunRol() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCalificacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalificacionesActionPerformed
-        // TODO add your handling code here:
+        mostrarMensajeEnDesarrollo();
     }//GEN-LAST:event_btnCalificacionesActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
@@ -181,6 +209,29 @@ private void configurarMenuSegunRol() {
         }
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
+    private void btnGestionUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGestionUsuariosActionPerformed
+       
+        cambiarPanel(new PanelGestionUsuarios());
+        
+    }//GEN-LAST:event_btnGestionUsuariosActionPerformed
+
+    private void btnInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInicioActionPerformed
+
+        cambiarPanel(new PanelInicio());
+    }//GEN-LAST:event_btnInicioActionPerformed
+
+    private void btnActividadesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActividadesActionPerformed
+        cambiarPanel(new PanelActividades());
+    }//GEN-LAST:event_btnActividadesActionPerformed
+
+    private void btnContenidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContenidoActionPerformed
+        mostrarMensajeEnDesarrollo();
+    }//GEN-LAST:event_btnContenidoActionPerformed
+
+    private void btnGestionCalificacionesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGestionCalificacionesActionPerformed
+        mostrarMensajeEnDesarrollo();
+    }//GEN-LAST:event_btnGestionCalificacionesActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -196,7 +247,7 @@ private void configurarMenuSegunRol() {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JLabel lblBienvenida;
+    private javax.swing.JPanel panelCentral;
     // End of variables declaration//GEN-END:variables
 }
