@@ -1,0 +1,11 @@
+# Configuraci\u00f3n de base de datos en la nube
+# INSTRUCCIONES PARA EL EQUIPO:
+# 1. Copia este archivo
+# 2. Ren\u00f3mbralo a: database.properties
+# 3. Reemplaza los valores con las credenciales reales (ver documento compartido)
+
+db.host=sql10.freesqldatabase.com
+db.port=3306
+db.name=sql10800682
+db.user=sql10800682
+db.password=PONER_CONTRASE\u00d1A_AQUI

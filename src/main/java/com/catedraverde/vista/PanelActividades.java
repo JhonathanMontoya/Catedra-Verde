@@ -6,8 +6,11 @@ package com.catedraverde.vista;
 
 import com.catedraverde.dao.ActividadDAO;
 import com.catedraverde.modelo.Actividad;
+import java.awt.Dimension;
+import java.awt.Image;
 import java.util.List;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 
 public class PanelActividades extends javax.swing.JPanel {
 
@@ -16,18 +19,75 @@ public class PanelActividades extends javax.swing.JPanel {
         cargarActividades();
     }
 
-    private void cargarActividades() {
-        
-        DefaultListModel<String> modelo = new DefaultListModel<>();
+private void cargarActividades() {
+    // Código del JList
+    DefaultListModel<String> modelo = new DefaultListModel<>();
     
-        modelo.addElement("Actividad 1: Jornadas de limpieza en parques y ríos.");
-        modelo.addElement("Actividad 2: Siembra de árboles o plantas nativas.");
-        modelo.addElement("Actividad 3: Talleres de reutilización y reciclaje creativo.");
-        modelo.addElement("Actividad 4: Instalación de puntos ecológicos en instituciones.");
-        modelo.addElement("Actividad 5: Charlas cortas sobre cuidado del agua y energía.");
-        modelo.addElement("Actividad 6: Recolección y separación de basuras en puntos específicos.");
-       
-        listActividades.setModel(modelo);
+    modelo.addElement("");
+    modelo.addElement("    Actividad 1: Jornadas de limpieza en parques y ríos.");
+    modelo.addElement("");
+    modelo.addElement("    Actividad 2: Siembra de árboles o plantas nativas.");
+    modelo.addElement("");
+    modelo.addElement("    Actividad 3: Talleres de reutilización y reciclaje creativo.");
+    modelo.addElement("");
+    modelo.addElement("    Actividad 4: Instalación de puntos ecológicos en instituciones.");
+    modelo.addElement("");
+    modelo.addElement("    Actividad 5: Charlas cortas sobre cuidado del agua y energía.");
+    modelo.addElement("");
+    modelo.addElement("    Actividad 6: Recolección y separación de basuras en puntos específicos.");
+   
+    listActividades.setModel(modelo);
+    
+    // Cargar imagen
+    cargarImagenAjustada();
+}
+
+    private void cargarImagenAjustada() {
+        try {
+        // Ruta desde resources (nota que usa puntos, no barras, en el package)
+            java.net.URL imgURL = getClass().getResource("/images/img_1.jpg");
+        
+            if (imgURL == null) {
+                lblImagen.setText("Imagen no encontrada");
+                System.out.println("ERROR: No se encontró la imagen");
+                System.out.println("Verifica que esté en: src/main/resources/com/catedraverde/recursos/img_1.jpg");
+            return;
+        }
+        
+        ImageIcon icon = new ImageIcon(imgURL);
+        
+        // Tamaño máximo (ajusta según necesites)
+        int anchoMax = 300;
+        int altoMax = 200;
+        
+        int anchoOriginal = icon.getIconWidth();
+        int altoOriginal = icon.getIconHeight();
+        
+        // Calcular proporción
+        double proporcion = Math.min(
+            (double) anchoMax / anchoOriginal,
+            (double) altoMax / altoOriginal
+        );
+        
+        int nuevoAncho = (int) (anchoOriginal * proporcion);
+        int nuevoAlto = (int) (altoOriginal * proporcion);
+        
+        // Escalar imagen
+        Image img = icon.getImage();
+        Image imgEscalada = img.getScaledInstance(nuevoAncho, nuevoAlto, Image.SCALE_SMOOTH);
+        
+        lblImagen.setIcon(new ImageIcon(imgEscalada));
+        lblImagen.setText("");
+        
+        System.out.println("✓ Imagen cargada correctamente: " + nuevoAncho + "x" + nuevoAlto);
+        
+    } catch (Exception e) {
+        lblImagen.setText("Error al cargar imagen");
+        System.out.println("ERROR: " + e.getMessage());
+        e.printStackTrace();
+    }
+
+    
         // Obtener todas las actividades
         /*List<Actividad> actividades = ActividadDAO.listarTodos();
 
@@ -59,6 +119,7 @@ public class PanelActividades extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         scrollActividades = new javax.swing.JScrollPane();
         listActividades = new javax.swing.JList<>();
+        lblImagen = new javax.swing.JLabel();
 
         jList1.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
@@ -90,7 +151,7 @@ public class PanelActividades extends javax.swing.JPanel {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(231, 231, 231)
                 .addComponent(jLabel1)
-                .addContainerGap(248, Short.MAX_VALUE))
+                .addContainerGap(247, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -102,9 +163,16 @@ public class PanelActividades extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
+        listActividades.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         scrollActividades.setViewportView(listActividades);
 
         add(scrollActividades, java.awt.BorderLayout.CENTER);
+
+        lblImagen.setMaximumSize(new java.awt.Dimension(200, 150));
+        lblImagen.setMinimumSize(new java.awt.Dimension(200, 150));
+        lblImagen.setName(""); // NOI18N
+        lblImagen.setPreferredSize(new java.awt.Dimension(200, 150));
+        add(lblImagen, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
 
@@ -114,6 +182,7 @@ public class PanelActividades extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblImagen;
     private javax.swing.JList<String> listActividades;
     private javax.swing.JList<String> listaActividades;
     private javax.swing.JScrollPane scrollActividades;
