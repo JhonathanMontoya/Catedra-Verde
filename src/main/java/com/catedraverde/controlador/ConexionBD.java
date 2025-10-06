@@ -21,7 +21,6 @@ public class ConexionBD {
                 System.out.println("ERROR: No se encontró database.properties");
             } else {
                 props.load(input);
-                System.out.println("✓ Configuración de BD cargada correctamente");
                 input.close();
             }
         } catch (Exception e) {
